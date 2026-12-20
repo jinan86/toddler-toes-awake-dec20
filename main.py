@@ -20,6 +20,7 @@ def validate(entry: str) -> None:
     # and not only whitespace.
     assert 1 <= len(entry) <= 120, len(entry)
     assert "\n" not in entry and "\r" not in entry
+    assert entry == entry.strip(), "no leading or trailing whitespace"
     assert entry.strip(), "entry must not be only whitespace"
     entry.encode("utf-8")
 
